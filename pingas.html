@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pingas</title>
+
+    <style>
+        .div{
+            display:flex;
+            justify-content: center;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="div">
+    <canvas id="victor" height="800px" width="1200px" style="border:1px solid black;">
+    </canvas>
+      
+    </div>
+
+    <div class="div" style="margin-top: 10px;">
+    Jogador 1   <input type="number" id="j1">
+    <label style="margin-left: 720px;">Jogador 2 </label> <input type="number" id="j2" value="">
+    
+    </div>
+  
+
+    <script>
+        let canva = document.getElementById('victor');
+        let j1 = document.getElementById('j1');
+        let j2 = document.getElementById('j2');
+        let desenhar = canva.getContext('2d');
+        let x = 40;
+        let y = 300;
+        var x2 = 1135;
+        var y2 = 300;
+        var vy2 = -3;
+        var x3 = 600-25;
+        var y3 = 400-25;
+        var vy3 = -1.5;
+        var vx3 = -1.5;
+         j11 = 0;
+         j22 = 0;
+
+        let c = "red";
+        
+        function mover(){
+            desenhar.clearRect(0,0,1200,800);
+            
+            
+            desenhar.fillRect(x3=x3+vx3,y3=y3+vy3,15,15);
+            desenhar.fillStyle = c;
+            
+            desenhar.fillRect(x,y,15,100);
+            desenhar.fillRect(x2,y2=y2+vy2,15,200);
+            colisao();
+            hitbox();
+            
+            requestAnimationFrame(mover);
+            
+        }
+        function colisao(){
+            if( y+100 >= 800 ){
+                y = 800 - 100; 
+            }
+            if( y <= 0){
+                y = 0; 
+            }
+            if( y2+200 >= 800 ){
+                vy2 = vy2 * -1;  
+            }
+            if( y2 <= 0){
+                vy2 = vy2 * -1; 
+            }
+            if( y3+15 >= 800 ){
+                vy3 = vy3 * -1;  
+            }
+            if( y3 <= 0){
+                vy3 = vy3 * -1; 
+            }
+            if( x3+15 >= 1200 ){
+                x3 = 600-25;
+                y3 = 400-25;
+                j11 = j11 +1
+                j1.value = j11;
+            }
+            if( x3 <= 0){
+                x3 = 600-25;
+                y3 = 400-25;
+                j22++;
+                j2.value = j22; 
+            }
+
+        }
+
+         function hitbox(){
+            if((x+15 >= x3 && x3 >= x ) && (y <= y3 && y3 <= y+200)){
+                vx3 = vx3 * -1;
+                vy3 = vy3 * -1;
+                function gerarCor() {
+  
+  const r = Math.floor(Math.random() * 256);
+  const g = Math.floor(Math.random() * 256);
+  const b = Math.floor(Math.random() * 256);
+
+  return `rgba(${r}, ${g}, ${b}, 1)`; 
+        }
+
+         c = gerarCor();
+            }
+            if((x2 <= x3+15 && x3+15 <= x2+15 ) && (y2 <= y3 && y3 <= y2+200)){
+           
+                vx3 = vx3 * -1;
+                vy3 = vy3 * -1;
+        
+        }
+    }
+
+mover();
+        document.addEventListener('keydown', function(evento){
+        
+            if(evento.keyCode == 38){
+                y = y - 10;
+                 
+                            }
+            if(evento.keyCode == 40){
+                y = y + 10;
+                           
+            }
+        
+        });
+
+        
+
+
+
+        </script>
+</body>
+</html>
